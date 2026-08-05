@@ -20,6 +20,7 @@ st.title("AI 실시간 검색기")
 st.write("이 AI는 검색 및 정리용이며, 검색 외의 대화가 불가합니다.")
 st.write("AI특성 상 100% 정확하지 않을 수 있습니다. 중요한 정보는 반드시 추가 확인하세요.")
 st.write("또한, 전문적인 법률/의료/재무 조언을 제공하지 않습니다. 결과는 참고용으로만 활용하세요.")
+st.write("만족도 조사 링크: https://forms.gle/rCUBqfrriF9puQNy5")
 st.markdown("---")
 
 # 2. 듀얼 API 키 설정
