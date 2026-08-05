@@ -106,7 +106,7 @@ if query := st.chat_input(f"[{active_room['title']}]에서 무엇이든 물어�
                     model=GROQ_MODEL,
                     messages=[{"role": "user", "content": f"사용자 질문: '{query}'. 이 질문의 답변을 구글에서 찾기 위해 입력할 핵심 검색 키워드 1~2개만 단어로 출력해줘. 아무 설명도 하지 말고 단어만 딱 적어."}],
                 )
-                # 🌟 [규격 에러 패치]: 데이터가 리스트로 넘어오든 객체로 넘어오든 유연하게 텍스트를 발라냅니다.
+                # 🌟 [규격 에러 패치]: 데이터가 리스트로 넘어오든 객체로 넘어오든 유연하게 텍스트를 검열.
                 if isinstance(keyword_res, list):
                     raw_keyword = keyword_res[0].get('message', {}).get('content', query)
                 else:
@@ -152,7 +152,7 @@ if query := st.chat_input(f"[{active_room['title']}]에서 무엇이든 물어�
             ai_reply = ""
             
             try:
-                # 1. 제미나이가 살아있다면 먼저 연동합니다.
+                # 1. 제미나이가 가동 가능하면 먼저 가동.
                 response = gemini_client.models.generate_content(
                     model='gemini-3.6-flash',
                     contents=safe_prompt,
@@ -160,7 +160,7 @@ if query := st.chat_input(f"[{active_room['title']}]에서 무엇이든 물어�
                 ai_reply = response.text
                 st.success("AI가 분석을 완료했습니다!")
             except Exception as gemini_error:
-                # 2. 제미나이가 잠겨있다면, 데이터를 유연하게 파싱하는 안전화 장치가 포함된 Groq이 가동됩니다.
+                # 2. 제미나이가 초과하면 Groq 가동.
                 try:
                     response = groq_client.chat.completions.create(
                         model=GROQ_MODEL,
