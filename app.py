@@ -9,7 +9,7 @@ os.environ["PYTHONIOENCODING"] = "utf-8"
 import codecs
 codecs.register(lambda name: codecs.lookup('utf-8') if name == 'cp949' else None)
 
-from ddgs import DDGS
+from duckduckgo_search import DDGS
 from google import genai
 from groq import Groq
 
