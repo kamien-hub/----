@@ -23,9 +23,8 @@ st.write("또한, 전문적인 법률/의료/재무 조언을 제공하지 않�
 st.markdown("---")
 
 # 2. 듀얼 API 키 설정
-GEMINI_KEY = "TEMP_GEMINI_KEY"
-GROQ_KEY = "TEMP_GROQ_KEY"
-
+GEMINI_KEY = st.secrets["GEMINI_KEY"]
+GROQ_KEY = st.secrets["GROQ_KEY"]
 
 gemini_client = genai.Client(api_key=GEMINI_KEY)
 groq_client = Groq(api_key=GROQ_KEY)
