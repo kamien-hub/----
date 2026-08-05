@@ -75,6 +75,9 @@ with st.sidebar:
             st.session_state["rooms_data"][st.session_state["current_room"]]["title"] = new_title
             st.rerun()
 
+    st.markdown("---")
+    st.write("사용자가 많거나 질문을 많이 할 시, 오류가 날 수 있습니다.")
+
 active_room = st.session_state["rooms_data"][st.session_state["current_room"]]
 
 # 과거 대화 기록 렌더링
